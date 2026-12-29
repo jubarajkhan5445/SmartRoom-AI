@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><title>SmartRoom AI</title></head>
+<body>
+<header>
+  <h1>SmartRoom AI</h1>
+  <span id="system" class="pill">Connecting</span>
+  <span>Last updated <b id="updated">--</b></span>
+  <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>Log out</button></form>
+</header>
+<p id="error" class="error" role="alert"></p>
+<main>
+  <section class="feed card"><img id="video" src="/video" alt="Live camera feed"></section>
+  <div class="cards">
+    <article class="card"><h2>Person detection</h2><strong id="persons">--</strong><small id="confidence"></small></article>
+    <article class="card"><h2>Room occupancy</h2><strong id="room">--</strong></article>
+    <article class="card"><h2>Motion</h2><strong id="motion">--</strong></article>
+    <article class="card"><h2>Brightness</h2><strong id="brightness">--</strong><small id="level"></small><meter id="meter" min="0" max="100" value="0"></meter></article>
+    <article class="card"><h2>Fan</h2><strong id="fan">--</strong><small>From the marked fan area</small></article>
+    <article class="card"><h2>Light</h2><strong id="light">--</strong><small>From the marked bulb area</small></article>
+  </div>
+</main>
+<script src="/static/js/dashboard.js"></script>
+</body></html>

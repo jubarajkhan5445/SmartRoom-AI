@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><title>SmartRoom AI login</title></head>
+<body class="login">
+<form method="post" class="card">
+  <h1>SmartRoom AI</h1>
+  <p>Enter your password to see the room.</p>
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input type="password" name="password" placeholder="Password" aria-label="Password" required autofocus>
+  <button>Log in</button>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+</form>
+</body></html>
